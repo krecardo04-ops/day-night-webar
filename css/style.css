@@ -1,0 +1,161 @@
+/* واجهة عربية من اليمين إلى اليسار، مناسبة للهاتف: أزرار كبيرة، ونص واضح، وألوان قليلة. */
+:root {
+  --ink: #1b2a4a;
+  --sky: #0b1430;
+  --sun: #ffc62e;
+  --blue: #2a7fd4;
+  --ok: #1f8a4c;
+  --no: #c0392b;
+  --card: #ffffff;
+  --bg: #eef3fb;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 19px;
+  line-height: 1.7;
+  direction: rtl;
+}
+
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--sky); color: #fff;
+  padding: 10px 16px; position: sticky; top: 0; z-index: 30;
+}
+.topbar h1, .topbar .title { font-size: 1.05rem; margin: 0; flex: 1; }
+.topbar a { color: #fff; text-decoration: none; font-weight: 700; padding: 6px 12px; border: 2px solid #fff6; border-radius: 12px; }
+
+main { max-width: 760px; margin: 0 auto; padding: 14px; }
+
+.card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 18px; margin: 14px 0;
+  box-shadow: 0 4px 16px #1b2a4a14;
+}
+.card h1 { font-size: 1.5rem; margin: 0 0 8px; }
+.card h1.small { font-size: 1.1rem; color: #4a5a7a; }
+.card h2 { font-size: 1.25rem; margin: 6px 0 12px; }
+.lead { font-size: 1.2rem; font-weight: 700; margin: 4px 0 10px; }
+.note { font-size: 0.9rem; color: #4a5a7a; }
+
+.steps { padding-inline-start: 26px; }
+.steps li { margin: 6px 0; }
+
+.btn {
+  display: block; width: 100%;
+  min-height: 56px; margin: 10px 0;
+  padding: 12px 16px;
+  font: inherit; font-weight: 700; font-size: 1.05rem;
+  color: var(--ink); background: #e3eaf7;
+  border: 2px solid #c6d3ea; border-radius: 16px;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.big { min-height: 66px; font-size: 1.2rem; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn:focus-visible, .opt:focus-visible { outline: 4px solid var(--sun); outline-offset: 2px; }
+
+.home-grid { display: grid; gap: 12px; }
+.tile { display: block; text-decoration: none; color: inherit; border-inline-start: 10px solid var(--blue); }
+.tile .lead { margin: 0; }
+.tile p { margin: 4px 0 0; }
+
+/* ===== الأسئلة ===== */
+.progress { height: 10px; background: #dde6f5; border-radius: 6px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--sun); }
+.qnum { color: #4a5a7a; font-weight: 700; margin: 8px 0 2px; font-size: 0.95rem; }
+.q { line-height: 1.6; }
+.q-img { margin: 8px auto 12px; max-width: 420px; }
+.q-img svg, .mini-art svg { width: 100%; height: auto; display: block; }
+.mini-art { max-width: 360px; margin: 6px auto; }
+
+.opts { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 58px; padding: 10px 14px;
+  font: inherit; font-size: 1.08rem; font-weight: 700; text-align: start;
+  color: var(--ink); background: #f5f8fe;
+  border: 3px solid #c6d3ea; border-radius: 16px; cursor: pointer;
+}
+.opt.has-img { flex-direction: column; text-align: center; }
+.opts:has(.has-img) { grid-template-columns: repeat(3, 1fr); }
+.opt-img { width: 100%; max-width: 130px; }
+.opt-img svg { width: 100%; height: auto; display: block; }
+.opt.chosen { border-color: var(--blue); background: #dcebff; }
+.opt.right { border-color: var(--ok); background: #e2f6ea; }
+.opt.wrong { border-color: var(--no); background: #fde7e4; }
+
+.nav-row { display: flex; gap: 10px; }
+.nav-row .btn { flex: 1; }
+
+.fb-box { border-radius: 14px; padding: 12px 14px; margin: 12px 0; font-weight: 700; }
+.fb-box.ok, .fb.ok { background: #e2f6ea; color: #145a32; }
+.fb-box.no, .fb.no { background: #fdeceb; color: #7b241c; }
+.fb { border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+
+.result-card { border-top: 10px solid var(--blue); text-align: center; }
+.big-score { font-size: 2.4rem; font-weight: 800; margin: 4px 0; }
+.sub-score { margin: 0 0 10px; }
+.path-badge { color: #fff; font-weight: 800; font-size: 1.2rem; padding: 14px; border-radius: 16px; margin: 10px 0; }
+.result-card .steps { text-align: start; }
+.link-grid { display: grid; gap: 4px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { border: 1px solid #c6d3ea; padding: 6px 8px; vertical-align: top; }
+th { background: #e3eaf7; }
+td.ok { color: var(--ok); font-weight: 700; }
+td.no { color: var(--no); font-weight: 700; }
+tr.why td { background: #f7f9fd; font-size: 0.92rem; }
+.score { font-weight: 800; font-size: 1.15rem; text-align: center; }
+
+.review { padding-inline-start: 18px; }
+.review li { margin: 8px 0; }
+.review li.ok b { color: var(--ok); }
+.review li.no b { color: var(--no); }
+
+.site-dot { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; margin-inline-end: 4px; vertical-align: -0.1em; border: 2px solid #fff; box-shadow: 0 0 0 1px #0004; }
+
+/* ===== صفحة النموذج ===== */
+.viewer #stage { position: relative; background: var(--sky); }
+.viewer.mode-3d #stage { height: 40vh; min-height: 240px; position: sticky; top: 52px; z-index: 5; }
+.viewer.mode-3d #stage a-scene { width: 100%; height: 100%; touch-action: none; }
+.viewer.mode-choose #stage, .viewer.mode-ar-intro #stage { display: none; }
+.chip {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 20;
+  background: #000a; color: #fff; padding: 6px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 700;
+}
+.chip.found { background: #1f8a4ccc; }
+
+/* في الواقع المعزّز: صورة الكاميرا تملأ الشاشة ولوحة المهمة في الأسفل */
+/* AR.js يغيّر مقاس body ليطابق نسبة صورة الكاميرا؛ نمنع التمرير والتكبير، ونجعل حاوية المشهد LTR
+   حتى تبقى لوحة الرسم فوق الفيديو تمامًا (في RTL تنزاح اللوحة الأعرض من الشاشة إلى اليسار). */
+html.ar-on, html.ar-on body { overflow: hidden; height: 100%; }
+.viewer.mode-ar #stage { position: fixed; inset: 0; z-index: 1; background: transparent; direction: ltr; }
+.viewer.mode-ar .chip { direction: rtl; }
+.viewer.mode-ar #panel {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+  max-height: 42vh; overflow-y: auto; padding: 0 10px;
+}
+.viewer.mode-ar #panel .card { background: #ffffffee; margin: 8px 0; padding: 12px; }
+.viewer.mode-ar .topbar { position: fixed; inset-inline: 0; top: 0; z-index: 41; }
+.viewer.mode-ar .chip { position: fixed; top: 60px; z-index: 42; }
+.viewer.mode-ar #panel .q { font-size: 1.05rem; }
+
+/* ===== العلامة ===== */
+.marker-sheet { text-align: center; }
+.marker-sheet img { width: min(90vw, 14cm); height: auto; border: 1px solid #ccc; }
+
+@media print {
+  .topbar, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; }
+  .marker-sheet img { width: 14cm; border: none; }
+}
