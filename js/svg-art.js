@@ -103,6 +103,9 @@
 
   // وسم حرف (أ، ب) داخل دائرة، أو كلمة داخل مستطيل إذا كان النص أطول.
   function letterTag(x, y, t) {
+    // علامتا الجهتين باللون بدل الحروف، حتى لا تختلطا بحروف الخيارات (أ، ب، ج).
+    if (t === 'red') return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#e53935" stroke="' + OUT + '" stroke-width="2.5"/>';
+    if (t === 'blue') return '<rect x="' + (x - 14) + '" y="' + (y - 14) + '" width="28" height="28" rx="5" fill="#1e66f5" stroke="' + OUT + '" stroke-width="2.5"/>';
     if (t.length > 1) {
       var w = t.length * 11 + 16;
       return '<rect x="' + (x - w / 2) + '" y="' + (y - 15) + '" width="' + w + '" height="30" rx="12" fill="#ffffff" stroke="' + OUT + '" stroke-width="2.5"/>' + text(x, y + 6, t, 16);
